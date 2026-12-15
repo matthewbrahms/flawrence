@@ -1487,13 +1487,8 @@ impl TaskLoop {
 
             if context_history.pending {
                 let text = response.content.first_text().unwrap_or_default();
-                let valid = checkpoint::validate(text).and_then(|()| {
-                    anyhow::ensure!(
-                        !response.truncated && tool_calls.is_empty(),
-                        "checkpoint must be complete JSON without tool calls"
-                    );
-                    Ok(())
-                });
+                let valid =
+                    checkpoint::check_reply(text, response.truncated, !tool_calls.is_empty());
                 if let Err(error) = valid {
                     context_history.failures = context_history.failures.saturating_add(1);
                     anyhow::ensure!(

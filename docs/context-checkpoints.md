@@ -22,6 +22,7 @@ The runner estimates the size from the last reported token count, the new messag
 The estimate is conservative, so a checkpoint can come early.
 
 The same model writes the checkpoint as a JSON record of at most 12,000 characters.
+It asks for low reasoning effort and up to 16,384 output tokens (`MAX_TOKENS` if that is lower), room for the record and the thinking before it.
 The record holds the finished work, the facts and their evidence, rejected ideas, open work and the next step.
 Checkpoints count toward the cost and token limits but not toward `MAX_ITERATIONS`.
 
