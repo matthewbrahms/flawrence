@@ -1138,7 +1138,7 @@ fn serialize_messages(messages: &[ChatMessage], replay_reasoning: bool) -> Value
                             "type": "function",
                             "function": {
                                 "name": tc.fn_name,
-                                "arguments": tc.fn_arguments.to_string(),
+                                "arguments": tc.replay_arguments(),
                             }
                         })),
                         _ => None,
@@ -1218,7 +1218,7 @@ fn serialize_responses_input(messages: &[ChatMessage]) -> Result<Value> {
                             "type": "function_call",
                             "call_id": tool_call.call_id,
                             "name": tool_call.fn_name,
-                            "arguments": tool_call.fn_arguments.to_string(),
+                            "arguments": tool_call.replay_arguments(),
                         }));
                     }
                 }
