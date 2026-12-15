@@ -39,7 +39,9 @@ The new conversation starts with the original instructions, the query and the pr
 The agent can read the history artifact when it needs a detail.
 Todos, workspaces, budgets and limits stay as they were.
 
-If the checkpoint is malformed or cannot be saved, the agent keeps its old conversation.
+If the record is malformed or cut off, the model is asked again.
+After three tries the runner writes a record of its own, with no summary, that sends the agent to the history artifact first, so the agent carries on instead of stopping.
+If the checkpoint cannot be saved, the agent keeps its old conversation.
 
 ## Using checkpoints in your own agent
 
